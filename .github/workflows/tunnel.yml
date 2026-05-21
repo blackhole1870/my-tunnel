@@ -1,20 +1,16 @@
 name: Reverse Tunnel
-
 on:
   workflow_dispatch:
-
 jobs:
   tunnel:
     runs-on: ubuntu-latest
     steps:
       - name: Install sshpass
         run: sudo apt-get update && sudo apt-get install -y sshpass
-
       - name: Setup SSH
         run: |
           sudo systemctl restart ssh
           echo "runner:tunnelpass123" | sudo chpasswd
-
       - name: Create tunnel
         env:
           VPS_IP: ${{ secrets.VPS_IP }}
