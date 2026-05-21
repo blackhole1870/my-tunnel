@@ -1,0 +1,19 @@
+name: Connect to VPS
+
+on:
+  workflow_dispatch:
+
+jobs:
+  connect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: SSH to VPS
+        uses: appleboy/ssh-action@v0.1.5
+        with:
+          host: ${{ secrets.BORE_HOST }}
+          username: root
+          port: ${{ secrets.BORE_PORT }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          script: |
+            echo "Connected to VPS!"
+            ls -la
